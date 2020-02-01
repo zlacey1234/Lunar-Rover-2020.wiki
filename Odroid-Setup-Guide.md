@@ -134,3 +134,10 @@ source ~/.bashrc
 3) $ rm user
 4) $ cp user.bak user
 5) $ kill -9 -1
+
+# Links for SD Card cloning
+
+Resize and clone in linux: 
+1) http://www.knight-of-pi.org/how-to-shrink-raspberry-pi-sd-card-images-with-gparted-and-dd/
+2) https://askubuntu.com/questions/227924/sd-card-cloning-using-the-dd-command
+3) https://www.cyberciti.biz/faq/linux-unix-dd-command-show-progress-while-coping/
