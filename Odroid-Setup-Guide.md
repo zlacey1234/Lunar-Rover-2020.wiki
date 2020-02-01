@@ -134,7 +134,7 @@ source ~/.bashrc
 3) $ rm user
 4) $ cp user.bak user
 5) $ kill -9 -1
-
+```
 # Links for SD Card cloning
 
 Resize and clone in linux: 
