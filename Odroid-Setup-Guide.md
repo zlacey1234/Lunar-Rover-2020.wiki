@@ -72,5 +72,65 @@ source devel/setup.bash
 - Download Lunar-Rover software (in home directory)
 ```
 cd ~
-git clone https://github.com/zlacey
+git clone https://github.com/zlacey1234/Lunar-Rover-2020.git
 ```
+- Copy the "Odroid" folder from the home directory to the workspace "src" folder
+```
+cp -r ~/Lunar-Rover-2020/Odroid/* ~/catkin_ws/src
+```
+- Build the packages
+```
+cd ~/catkin_ws
+catkin_make
+```
+
+## Installing Realsense software
+
+### Realsense SDK
+- Open a terminal window in Odroid and execute the following commands in order.
+```
+cd ~
+git clone https://github.com/IntelRealSense/librealsense.git
+sudo apt-get install git libssl-dev libusb-1.0-0-dev pkg-config libgtk-3-dev
+sudo apt-get install libglfw3-dev
+cd librealsense
+./scripts/setup_udev_rules.sh
+./scripts/patch-realsense-ubuntu-odroid-xu4-4.14.sh
+mkdir build
+cd build
+cmake ../ -DBUILD_EXAMPLES=true -DBUILD_GRAPHICAL_EXAMPLES=false
+sudo make uninstall && make clean && make && sudo make install
+```
+### Realsense-ROS
+- *ddynamic_reconfigure* (dependency) (may be optional. directly try realsense-ros first)
+```
+cd ~/catkin_ws/src
+git clone https://github.com/pal-robotics/ddynamic_reconfigure.git
+cd ..
+catkin_make
+echo "source ~/catkin_ws/devel/setup.bash" >> ~/.bashrc
+source ~/.bashrc
+```
+- realsense ros
+```
+cd ~/catkin_ws/src
+git clone https://github.com/IntelRealSense/realsense-ros.git
+cd realsense-ros/
+git checkout `git tag | sort -V | grep -P "^\d+\.\d+\.\d+" | tail -1`
+cd ..
+catkin_init_workspace
+cd ..
+catkin_make clean
+catkin_make -DCATKIN_ENABLE_TESTING=False -DCMAKE_BUILD_TYPE=Release
+catkin_make install
+echo "source ~/catkin_ws/devel/setup.bash" >> ~/.bashrc
+source ~/.bashrc
+```
+
+## Odroid Desktop no launch bar fix: source: https://ubuntuforums.org/showthread.php?t=2337119
+```
+1) Open a hard terminal again using [Crtl]+[Alt]+[F1] - and log in if necessary
+2) $ cd ~/.config/dconf
+3) $ rm user
+4) $ cp user.bak user
+5) $ kill -9 -1
