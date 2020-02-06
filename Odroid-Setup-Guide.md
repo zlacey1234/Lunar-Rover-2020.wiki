@@ -69,6 +69,10 @@ catkin_make
 ```
 source devel/setup.bash
 ```
+- Install git
+```
+sudo apt install git-all
+```
 - Download Lunar-Rover software (in home directory)
 ```
 cd ~
