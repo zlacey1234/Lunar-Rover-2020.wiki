@@ -9,7 +9,7 @@ Only Linux/ubuntu kernel 4.14 works with Realsense SDK (VIO solution at the time
 - Connect Wifi adapter, Monitor through HDMI and other peripherals like keyboard and mouse (mostly need for initial setup only).
 - Default password is: **odroid** (and should not be changed). Connect to Lab's wifi network and note down the IP. The IP is dynamic but should remain the same if always connected to the same network. IP is required for SSH (explained later) so rest of the setup can be done without monitor and keyboard/mouse.
 
-# [SSH](https://www.ssh.com/ssh/command/) into the odroid
+# [SSH](https://www.ssh.com/ssh/command/) into the odroid (Laptop Only)
 
 The odroid could be accessed through the terminal using another computer connected to the same network. 
 - To enable ssh service on your own computer, in Ubuntu open terminal and enter the following command (enter password when prompted)
@@ -53,6 +53,10 @@ Now retry step 2
 ```
 sudo rosdep init
 rosdep update
+```
+4. Install rosinstall & building dependencies
+```
+sudo apt-get install python-rosinstall python-rosinstall-generator python-wstool build-essential
 ```
 ```
 echo "source /opt/ros/kinetic/setup.bash" >> ~/.bashrc
