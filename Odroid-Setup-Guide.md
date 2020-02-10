@@ -103,7 +103,16 @@ sudo apt-get install git libssl-dev libusb-1.0-0-dev pkg-config libgtk-3-dev
 sudo apt-get install libglfw3-dev
 cd librealsense
 ./scripts/setup_udev_rules.sh
+```
+ODROID ONLY
+```
 ./scripts/patch-realsense-ubuntu-odroid-xu4-4.14.sh
+```
+LAPTOP ONLY (Ubuntu 14/16/18 with LTS kernel) 
+```
+./scripts/patch-realsense-ubuntu-lts.sh
+```
+```
 mkdir build
 cd build
 cmake ../ -DBUILD_EXAMPLES=true -DBUILD_GRAPHICAL_EXAMPLES=false
